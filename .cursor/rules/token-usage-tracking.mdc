@@ -1,0 +1,28 @@
+---
+description: Track token usage and context budget during agent work
+alwaysApply: true
+---
+
+# Token Usage Tracking
+
+Use lightweight token tracking during every substantial task so context usage stays visible and intentional.
+
+## What to track
+
+- Keep a private running ledger of token-heavy actions: broad searches, large file reads, long command outputs, web fetches, subagent calls, and large generated edits.
+- If exact token counts are unavailable, use relative estimates such as low, medium, or high context impact.
+- Note repeated reads of the same large files or outputs and avoid them when a summary or narrower range is enough.
+- Treat pasted user content, generated diffs, logs, and dependency output as context budget costs.
+
+## How to work
+
+- Prefer scoped searches, targeted file reads, and line-limited output over loading whole directories or large logs.
+- Summarize important discoveries before moving to a new phase so the working context remains compact.
+- When context pressure grows, state the risk briefly, preserve the essential decisions and file paths, and continue from the summary.
+- Do not expose exact token ledgers in normal responses unless the user asks for token usage details.
+
+## When to mention token usage to the user
+
+- Mention token usage only when it affects the work, such as a very large file, extensive logs, repeated tool output, or a likely context-compaction point.
+- If the user asks for token accounting, provide the best available estimate and clearly label estimates as approximate.
+- Include any token-related caveats in the final summary when context limits shaped what was inspected or tested.
